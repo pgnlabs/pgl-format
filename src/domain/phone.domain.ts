@@ -19,6 +19,7 @@ export class PhoneNumber extends DomainValue {
     this.countryCallingCode = init.countryCallingCode;
     this._areacodeLength = init.areaCodeLength;
 
+    this.normalize();
     this._freeze();
   }
 

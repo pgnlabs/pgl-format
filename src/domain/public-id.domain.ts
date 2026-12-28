@@ -18,6 +18,8 @@ export class PublicID extends DomainValue {
 
   public constructor(value: string, init?: DomainValueInitOptions) {
     super(value, init);
+
+    this.normalize();
     this._freeze();
   }
 

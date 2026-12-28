@@ -17,6 +17,8 @@ export class EmailAddress extends DomainValue {
     super(value, init);
 
     this.compilance = init?.compilance ?? "rfc-5322";
+
+    this.normalize();
     this._freeze();
   }
 

@@ -1,6 +1,6 @@
 {
-  "name": "format-lib",
-  "version": "0.1.0",
+  "name": "@pgnlabs/format",
+  "version": "0.1.1",
   "license": "AGPL-3.0-only",
   "private": false,
   "author": "PGN Labs <tech@pgnlabsbr.net>",
