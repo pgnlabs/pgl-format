@@ -1,2 +1,4 @@
-export * from "./domain/entity.domain";
-export * from "./domain/phone.domain";
+export * from "./domain/email.domain.js";
+export * from "./domain/phone.domain.js";
+export * from "./domain/public-id.domain.js";
+export * from "./domain/value.domain.js";

@@ -4,7 +4,7 @@
 // Copyright (c) 2026 PGN Labs. All rights reserved. Final
 // and reviewed version you're seeing bellow.
 
-import { asLazy } from "./util";
+import { asLazy } from "./util.js";
 
 
 const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-abcdefghijklmnopqrstuvwxyz_";
@@ -46,10 +46,7 @@ export class WSID {
     const randomArray = _secRandomFill(new Uint8Array(randomBytes));
     lastTime = timestamp;
 
-    return new WSID([
-      WSID.#encode(timeArray),
-      WSID.#encode(randomArray).slice(0, randlen),
-    ]);
+    return new WSID(timeArray, randomArray);
   }
 
   public static isValid(value: unknown): value is string {
@@ -103,8 +100,17 @@ export class WSID {
     return result;
   }
 
-  static #extractTimestamp(id: string): number {
+  #asStr: string | null;
+  readonly #raw: readonly [timestamp: Uint8Array, random: Uint8Array];
+
+  private constructor(timestampBytes: Uint8Array, randomBytes: Uint8Array) {
+    this.#raw = [timestampBytes, randomBytes];
+  }
+
+  public getTimestamp(): number {
     let timestamp: number = 0;
+
+    const id = this.toString();
     const decodeTable = decode();
 
     for(let i = 0; i < timelen; ++i) {
@@ -114,35 +120,12 @@ export class WSID {
     return timestamp;
   }
 
-  #timestamp: number | null;
-  readonly #raw: readonly [timestamp: string, random: string];
-
-  private constructor(id: string | readonly [timestamp: string, random: string]) {
-    if(Array.isArray(id)) {
-      this.#raw = id as [string, string];
-    } else if(typeof id === "string") {
-      if(!WSID.isValid(id)) {
-        throw new Error(`[Weak Sortable ID]: Invalid encoded ID "${id}".`);
-      }
-
-      this.#raw = [
-        id.slice(0, timelen),
-        id.slice(timelen),
-      ];
-    } else {
-      throw new TypeError(`[Weak Sortable ID]: Invalid input 'typeof ${typeof id}'.`);
-    }
-  }
-
-  public getTimestamp(): number {
-    if(this.#timestamp != null)
-      return this.#timestamp;
-
-    return (this.#timestamp = WSID.#extractTimestamp(this.#raw[0]));
-  }
-
   public toString(): string {
-    return this.#raw[0] + this.#raw[1];
+    if(this.#asStr != null)
+      return this.#asStr;
+
+    this.#asStr = WSID.#encode(this.#raw[0]) + WSID.#encode(this.#raw[1]).slice(0, randlen);
+    return this.#asStr;
   }
 }
 
