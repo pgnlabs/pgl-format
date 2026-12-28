@@ -33,7 +33,7 @@ export class PublicID extends DomainValue {
   }
 
   public getPattern(): RegExp {
-    return /^(?:[a-z0-9]{12}|[a-z0-9]{2}-[a-z0-9]{2}-[a-z0-9]{2}-[a-z0-9]{2}-[a-z0-9]{2}-[a-z0-9]{2})$/i;
+    return /^(?:[a-f0-9]{12}|[a-f0-9]{2}-[a-f0-9]{2}-[a-f0-9]{2}-[a-f0-9]{2}-[a-f0-9]{2}-[a-f0-9]{2})$/i;
   }
 
   public getExample(): string {
