@@ -69,11 +69,17 @@ export abstract class DomainValue {
   }
 
   public toJSON(): object {
-    if(this.#disposed)
-      return { kind: "DomainValue", tag: this.domainTag, id: this.id, disposed: true };
+    if(this.#disposed) return {
+      kind: "DomainValue",
+      ctr: this.constructor.name,
+      tag: this.domainTag,
+      id: this.id,
+      disposed: true,
+    };
 
     return {
       kind: "DomainValue",
+      ctr: this.constructor.name,
       tag: this.domainTag,
       id: this.id,
       value: this.getValue(),
